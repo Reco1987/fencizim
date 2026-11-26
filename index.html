@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5C FENCİZM — Sınıf Projeleri & Sunumlar</title>
+<style>
+:root{
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --text:#16202e;
+  --muted:#5b6778;
+  --line:#dde5f0;
+  --accent:#1f66e5;
+  --accent-hover:#1652bf;
+  --badge-bg:#e8f0fe;
+  --badge-text:#1a56db;
+  --note-bg:#eef4ff;
+}
+:root[data-theme="dark"]{
+  --bg:#0b0f19;
+  --card:#131927;
+  --text:#eef1f7;
+  --muted:#9aa4b8;
+  --line:#242d42;
+  --accent:#5c93ff;
+  --accent-hover:#7aa8ff;
+  --badge-bg:#1c2947;
+  --badge-text:#8fb0ff;
+  --note-bg:#162036;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.5;
+  padding:20px 16px 48px;
+  transition:background .2s ease, color .2s ease;
+}
+.container{max-width:960px;margin:0 auto}
+.top-bar{
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+  margin-bottom:8px;
+}
+.top-btn{
+  background:var(--card);
+  color:var(--text);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:8px 14px;
+  font-size:.9rem;
+  font-weight:600;
+  cursor:pointer;
+  transition:border-color .15s ease, background .15s ease;
+}
+.top-btn:hover{
+  border-color:var(--accent);
+}
+header{
+  text-align:center;
+  padding:16px 16px 28px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:24px;
+}
+.logo{
+  font-size:2rem;
+  font-weight:800;
+  letter-spacing:.5px;
+  margin:0 0 8px;
+  color:var(--accent);
+}
+header p{
+  margin:0 auto;
+  max-width:560px;
+  color:var(--muted);
+  font-size:1rem;
+}
+.intro{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-left:4px solid var(--accent);
+  border-radius:14px;
+  padding:16px 20px;
+  margin-bottom:24px;
+  font-size:.96rem;
+  color:var(--text);
+}
+.intro p{
+  margin:0;
+}
+.updates{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:18px 20px;
+  margin-bottom:24px;
+}
+.updates h2{
+  margin:0 0 12px;
+  font-size:1.05rem;
+  color:var(--accent);
+}
+.update-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  gap:10px;
+}
+.update-item{
+  background:var(--note-bg);
+  border-radius:10px;
+  padding:10px 14px;
+  font-size:.92rem;
+}
+.update-item strong{
+  display:block;
+  margin-bottom:2px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(290px,1fr));
+  gap:18px;
+}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  transition:transform .18s ease, box-shadow .18s ease, background .2s ease;
+}
+.card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 24px rgba(0,0,0,.08);
+}
+.card-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  margin-bottom:12px;
+}
+.badge{
+  background:var(--badge-bg);
+  color:var(--badge-text);
+  font-size:.75rem;
+  font-weight:700;
+  padding:4px 10px;
+  border-radius:999px;
+}
+.author{font-size:.8rem;color:var(--muted);font-weight:600}
+.card h2{
+  font-size:1.12rem;
+  margin:0 0 8px;
+  line-height:1.35;
+}
+.card p{
+  margin:0 0 18px;
+  font-size:.92rem;
+  color:var(--muted);
+  flex-grow:1;
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  text-decoration:none;
+  background:var(--accent);
+  color:#fff;
+  font-weight:600;
+  font-size:.92rem;
+  padding:10px 14px;
+  border-radius:10px;
+  transition:background .15s ease;
+}
+.btn:hover{background:var(--accent-hover)}
+footer{
+  text-align:center;
+  margin-top:44px;
+  font-size:.85rem;
+  color:var(--muted);
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="top-bar">
+    <button id="themeBtn" class="top-btn" type="button">🌙 Koyu Mod</button>
+  </div>
+
+  <header>
+    <h1 class="logo">🔬 5C FENCİZM</h1>
+    <p>5-C sınıfı öğrencilerinin hazırladığı dijital fen projeleri, etkileşimli deneyler ve web sunumları.</p>
+  </header>
+
+  <!-- AÇILIŞ METNİ -->
+  <section class="intro" aria-label="Açılış metni">
+    <p>5C FENCİZM sayfamıza hoş geldiniz! Fen dersinde öğrendiklerimizi merak, üretim ve paylaşım ile bir araya getirdiğimiz bu köşede sınıfımızın dijital çalışmalarını, sunumlarını ve simülasyonlarını inceleyebilirsiniz.</p>
+  </section>
+
+  <section class="updates">
+    <h2>📢 Güncellemeler</h2>
+    <ul class="update-list">
+      <li class="update-item">
+        <strong>Proje Gönderimi</strong>
+        Oluşturduğunuz içeriği, lütfen fencizim5c@gmail.com adresine gmail olarak projenizi gönderin.
+      </li>
+      <!-- YENİ GÜNCELLEME EKLEMEK İÇİN YUKARIDAKİ <li class="update-item">...</li> BLOĞUNU KOPYALAYIP YAPIŞTIR -->
+    </ul>
+  </section>
+
+  <main class="grid">
+
+    <!-- 1. PROJE -->
+    <article class="card">
+      <div>
+        <div class="card-top">
+          <span class="badge">Web Uygulaması</span>
+          <span class="author">👤 RECEP EYMEN CEYHAN</span>
+        </div>
+        <h2>İLK FEN SİTESİ: SANAL DİNAMOMETRE VE SANAL YERÇEKİMİ</h2>
+        <p>Dünya ve Ay'daki yerçekimi farkını dinamometre ile ölçebileceğiniz, ayrıca Dünya'nın merkezine indikçe ağırlığın nasıl değiştiğini gözlemleyebileceğiniz etkileşimli fen simülasyonu.</p>
+      </div>
+      <a class="btn" href="https://reco1987.github.io/fen/" target="_blank" rel="noopener">Projeyi Aç ↗</a>
+    </article>
+
+    <!-- YENİ PROJE EKLEMEK İÇİN YUKARIDAKİ <article class="card"> ... </article> BLOĞUNU KOPYALAYIP BURAYA YAPIŞTIR -->
+
+  </main>
+
+  <footer>
+    5C FENCİZM • Sınıf İçi Dijital Proje Sergisi
+  </footer>
+</div>
+
+<script>
+const themeBtn = document.getElementById("themeBtn");
+const root = document.documentElement;
+
+function setTheme(theme) {
+  root.setAttribute("data-theme", theme);
+  themeBtn.textContent = theme === "dark" ? "☀️ Açık Mod" : "🌙 Koyu Mod";
+  localStorage.setItem("5c-theme", theme);
+}
+
+const savedTheme = localStorage.getItem("5c-theme");
+const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+setTheme(savedTheme || (prefersDark ? "dark" : "light"));
+
+themeBtn.addEventListener("click", () => {
+  const current = root.getAttribute("data-theme");
+  setTheme(current === "dark" ? "light" : "dark");
+});
+</script>
+</body>
+</html>
